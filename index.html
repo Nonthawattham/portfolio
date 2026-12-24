@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=20261224b">
 <script>
 (function () {
   var q = new URLSearchParams(location.search).get('lang'), s = null;
@@ -30,6 +30,7 @@
 <header class="top wrap">
   <a class="name" href="#main"><span class="th">นนธวัช ธรรมวิเศษ</span><span class="en">Nonthawat Thamwiset</span></a>
   <nav aria-label="Main">
+    <a href="#system"><span class="th">ลองใช้</span><span class="en">Try it</span></a>
     <a href="#work"><span class="th">ผลงาน</span><span class="en">Work</span></a>
     <a href="#games"><span class="th">เกม</span><span class="en">Games</span></a>
     <a href="#background"><span class="th">ประวัติ</span><span class="en">Background</span></a>
@@ -49,31 +50,28 @@
   <section class="demo" id="demo" aria-labelledby="demo-title">
     <div class="sheet">
       <div class="sheet-head">
-        <h2 id="demo-title"><span class="th">คำร้องขอสำเร็จการศึกษา</span><span class="en">Graduation request</span></h2>
-        <p><span class="th">ตัวอย่างกดใช้ได้จริง ข้อมูลสมมุติทั้งหมด</span><span class="en">Working demo. All data is made up.</span></p>
+        <h2 id="demo-title"><span class="th">ลองเป็นนักศึกษาคนนี้</span><span class="en">Be this student</span></h2>
+        <p><span class="th">ขาดอีก 3 หน่วยกิตถึงจะจบ พาไปให้ถึงใบรับรอง</span><span class="en">Three credits short of graduating. Get her to the letter.</span></p>
       </div>
-      <dl class="fields">
-        <div><dt><span class="th">ชื่อ</span><span class="en">Name</span></dt><dd><span class="th">นางสาวตัวอย่าง ใจดี</span><span class="en">Ms. Sample Jaidee</span></dd></div>
-        <div><dt><span class="th">รหัสนักศึกษา</span><span class="en">Student ID</span></dt><dd>0000000001</dd></div>
-      </dl>
-      <ol class="steps" id="steps"></ol>
-      <div class="desk">
-        <div class="task" id="task" aria-live="polite"></div>
-        <div class="stamp" id="stamp" hidden><span class="th">อนุมัติจบ</span><span class="en">Approved</span></div>
-      </div>
-      <details class="log"><summary><span class="th">ประวัติการดำเนินการ</span><span class="en">History</span> (<span id="log-n">0</span>)</summary><ol id="log"></ol></details>
+      <div id="card"></div>
     </div>
   </section>
 </section>
 
 <div id="work">
-<section class="modules" id="modules">
+<section class="system" id="system">
   <div class="wrap">
-    <h2><span class="th">โมดูลจาก 3 ระบบที่ทำ</span><span class="en">Modules from three systems I work on</span></h2>
-    <p class="lead"><span class="th">เลือกระบบ แล้วกดดูทีละโมดูล</span><span class="en">Pick a system, then open a module.</span></p>
-    <div class="folder-tabs" id="sys-tabs" role="tablist" aria-label="Systems"></div>
-    <div id="sys-panel" role="tabpanel"></div>
-    <p class="note"><span class="th">หน้าจอวาดขึ้นใหม่และข้อมูลสมมุติทั้งหมด ไม่ใช่หน้าจอจริงของลูกค้า</span><span class="en">The screens are redrawn with made-up data. They are not client screens.</span></p>
+    <h2><span class="th">ระบบย่อที่กดใช้ได้จริง</span><span class="en">A small system you can use</span></h2>
+    <p class="lead"><span class="th">ลงทะเบียน เรียนออนไลน์ และขอจบ ใช้ข้อมูลนักศึกษาคนเดียวกัน ทำที่หน้าหนึ่ง อีกหน้าเปลี่ยนตาม</span><span class="en">Enrolment, the online course and graduation share one student record. What you do in one changes the others.</span></p>
+    <div class="folder-tabs" id="app-tabs" role="tablist" aria-label="System"></div>
+    <div id="app-panel" role="tabpanel">
+      <div class="app-main"><p class="msg" id="app-msg" role="status"></p><div id="app-view"></div></div>
+      <aside class="behind" aria-labelledby="behind-title">
+        <h3 id="behind-title"><span class="th">เบื้องหลัง</span><span class="en">Behind the scenes</span></h3>
+        <div id="app-trace"></div>
+      </aside>
+    </div>
+    <p class="note"><span class="th">เขียนขึ้นใหม่สำหรับหน้านี้ ทำงานในเบราว์เซอร์ของคุณ ไม่ส่งข้อมูลไปไหน SQL แสดงให้ดูว่าระบบจริงจะทำอะไร ไม่ใช่โค้ดหรือข้อมูลของลูกค้า</span><span class="en">Written for this page. It runs in your browser and sends nothing anywhere. The SQL shows what a real server would run. No client code or data.</span></p>
   </div>
 </section>
 
@@ -83,7 +81,7 @@
       <h2><span class="th">ระบบบริการการศึกษา</span><span class="en">Student information systems</span></h2>
       <p class="stack">PHP 5.6 / 8.x, SQL Server, jQuery, Bootstrap, IIS</p>
       <p><span class="th">ระบบขอสำเร็จการศึกษาเป็นงานที่ทำลึกที่สุด คำร้องหนึ่งใบผ่านหลายหน่วยงาน แต่ละหน่วยงานส่งกลับได้ และต้องดูย้อนหลังได้ว่าใครทำอะไรเมื่อไร</span><span class="en">The graduation process is the part I know best. One request passes through several offices, any of them can send it back, and staff need to see later who did what and when.</span></p>
-      <p><span class="th">ใบคำร้องด้านบนย่อมาจากโจทย์นี้ เขียนขึ้นใหม่ทั้งหมด ไม่ใช้โค้ดหรือหน้าจอของลูกค้า</span><span class="en">The request form at the top of this page is a small version of that problem, written from scratch with no client code or screens.</span></p>
+      <p><span class="th">ระบบย่อด้านบนย่อมาจากโจทย์นี้ ลองส่งกลับแล้วดูประวัติได้</span><span class="en">The small system above is a cut-down version of that problem. Try sending a request back and reading its history.</span></p>
     </div>
     <div>
       <h3><span class="th">ส่วนที่ทำในระบบขอจบ</span><span class="en">What I worked on in graduation</span></h3>
@@ -93,7 +91,7 @@
         <li><span class="th">เอกสาร PDF ภาษาไทยพร้อมลายเซ็น และรายงานติดตาม</span><span class="en">Thai PDF documents with signatures, and tracking reports</span></li>
       </ul>
       <h3><span class="th">โมดูลอื่นที่เคยแก้หรือพัฒนา</span><span class="en">Other modules I have fixed or built</span></h3>
-      <p><span class="th">ทะเบียนประวัตินักศึกษา การเงินและใบเสร็จ กองทุนกู้ยืม ทุนการศึกษา รับสมัคร หอสมุด วิชาทหาร แบบประเมิน และแดชบอร์ดผู้บริหาร</span><span class="en">Student records, finance and receipts, student loans, scholarships, admissions, library, military training, evaluations and executive dashboards.</span></p>
+      <p><span class="th">ทะเบียนประวัตินักศึกษา การเงินและใบเสร็จ กองทุนกู้ยืม ทุนการศึกษา รับสมัคร หอสมุด วิชาทหาร แบบประเมิน แดชบอร์ดผู้บริหาร และระบบของคณะแพทยศาสตร์ เช่น คะแนน เกรด และสอบประมวลความรู้</span><span class="en">Student records, finance and receipts, student loans, scholarships, admissions, library, military training, evaluations and executive dashboards, plus scores, grades and comprehensive exams for a faculty of medicine.</span></p>
     </div>
   </div>
 </section>
@@ -292,7 +290,7 @@
     <p class="note"><span class="th">อยู่กรุงเทพฯ หน้านี้ไม่มีโค้ด หน้าจอ หรือข้อมูลของลูกค้า</span><span class="en">Based in Bangkok, Thailand. This site contains no client code, screens or data.</span></p>
   </div>
 </footer>
-<script src="js/app.js"></script>
-<script src="js/modules.js"></script>
+<script src="js/app.js?v=20261224b"></script>
+<script src="js/system.js?v=20261224b"></script>
 </body>
 </html>
