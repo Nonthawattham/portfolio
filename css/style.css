@@ -98,13 +98,44 @@ button { cursor: pointer; }
 .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 2.5rem; margin-top: 1.8rem; }
 .three p { margin-top: .4rem; }
 
+/* Three coloured folders, one per system */
+.modules { padding-bottom: clamp(3.2rem, 7vw, 5.5rem); }
+.folder-tabs { display: flex; align-items: flex-end; gap: .5rem; margin-top: 1.8rem; }
+.folder-tabs button { flex: 1; text-align: left; line-height: 1.4; padding: .6rem 1.1rem; border: 1.5px solid var(--ink); border-bottom: 0; border-radius: 8px 8px 0 0; }
+.folder-tabs b { display: block; font: 600 1.1rem/1.4 var(--head); color: var(--ink); }
+.folder-tabs .org { font-size: .95rem; }
+.folder-tabs [aria-selected="true"] { position: relative; z-index: 1; margin-bottom: -1.5px; padding-bottom: 1.2rem; }
+.folder-tabs [aria-selected="false"]:hover b { text-decoration: underline; }
+#sys-panel { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1.5rem clamp(1.5rem, 4vw, 3rem); align-items: start; min-height: 27rem; padding: clamp(1.1rem, 3vw, 2rem); border: 1.5px solid var(--ink); }
+.mod-list { display: grid; gap: .5rem; }
+.mod-list button { text-align: left; background: none; border: 1.5px solid transparent; border-radius: 4px; padding: .55rem .9rem; color: var(--ink); font-weight: 500; }
+.mod-list button:hover { border-color: var(--ink); }
+.mod-list [aria-pressed="true"] { background: var(--ink); color: #fff; }
+.mod-view h3 { font-size: 1.35rem; }
+.mod-view p { margin-top: .4rem; }
+.mod-screen { background: #fff; border: 1.5px solid var(--ink); padding: .8rem 1.2rem 1.1rem; margin-top: 1.3rem; }
+.mod-screen b { font-weight: 600; background: none; }
+.mod-screen .good { color: #17653a; }
+.mod-screen .bad { color: var(--stamp); }
+.mod-screen .unit-label { margin: 0; font-weight: 600; color: var(--ink); }
+.bars { margin: .5rem 0 0; }
+.bars div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); align-items: center; margin-top: .5rem; }
+.bars dd { margin: 0; display: flex; align-items: center; padding-right: 3rem; }
+.bars i { height: 1.3rem; background: var(--ink); }
+.bars dd span { margin: 0 -3rem 0 .6rem; font-variant-numeric: tabular-nums; }
+
 .mock { margin: 0; }
 .mock-body { background: #fff; border: 1.5px solid var(--ink); }
+.shot { margin: 0; }
+p + .shot { margin-top: 1.6rem; }
+.shot img { display: block; width: 100%; height: auto; border: 1.5px solid var(--ink); }
+.shot figcaption { margin-top: .6rem; font-size: .95rem; }
+.shot a { font-weight: 600; font-size: 1.0625rem; }
 .mock figcaption { margin-top: .6rem; font-size: .95rem; }
 .tabs { display: flex; border-bottom: 1.5px solid var(--ink); }
 .tabs button { background: none; border: 0; padding: .8rem 1.2rem; border-bottom: 4px solid transparent; }
 .tabs [aria-selected="true"] { border-color: var(--stamp); font-weight: 600; color: var(--ink); }
-[role="tabpanel"] { padding: .6rem 1.2rem 1.2rem; min-height: 14.6rem; }
+.mock [role="tabpanel"] { padding: .6rem 1.2rem 1.2rem; min-height: 14.6rem; }
 table { width: 100%; border-collapse: collapse; }
 th, td { text-align: left; padding: .5rem 0; border-bottom: 1px solid var(--line); }
 th:last-child, td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
@@ -158,11 +189,20 @@ footer { background: var(--yellow); padding-block: clamp(3rem, 6vw, 4.5rem); }
 @media (max-width: 880px) {
   .hero, .two, .three, .game-grid { grid-template-columns: minmax(0, 1fr); }
   .big { display: block; }
+  #sys-panel { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .mod-list { display: flex; flex-wrap: wrap; }
+  .mod-list button { border-color: var(--ink); }
   .intro { padding-top: 0; }
 }
 @media (max-width: 520px) {
   .top nav { order: 3; width: 100%; justify-content: space-between; gap: .5rem; }
   .sheet { --s: 5px; padding: 1.1rem; }
+  .folder-tabs { gap: .3rem; }
+  .folder-tabs button { padding: .5rem; }
+  .folder-tabs b { font-size: .95rem; }
+  .folder-tabs .org { display: none; }
+  .mod-screen { padding: .6rem .8rem .8rem; }
+  .mod-screen :is(td, th) { font-size: .95rem; padding-right: .4rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

@@ -67,6 +67,16 @@
 </section>
 
 <div id="work">
+<section class="modules" id="modules">
+  <div class="wrap">
+    <h2><span class="th">โมดูลจาก 3 ระบบที่ทำ</span><span class="en">Modules from three systems I work on</span></h2>
+    <p class="lead"><span class="th">เลือกระบบ แล้วกดดูทีละโมดูล</span><span class="en">Pick a system, then open a module.</span></p>
+    <div class="folder-tabs" id="sys-tabs" role="tablist" aria-label="Systems"></div>
+    <div id="sys-panel" role="tabpanel"></div>
+    <p class="note"><span class="th">หน้าจอวาดขึ้นใหม่และข้อมูลสมมุติทั้งหมด ไม่ใช่หน้าจอจริงของลูกค้า</span><span class="en">The screens are redrawn with made-up data. They are not client screens.</span></p>
+  </div>
+</section>
+
 <section class="case blue">
   <div class="wrap two">
     <div>
@@ -130,6 +140,26 @@
   </div>
 </section>
 
+<section class="case plain" id="mission-duo">
+  <div class="wrap two">
+    <div>
+      <h2><span class="th">HRD และ E-Learning ใน ERP ของบริษัท</span><span class="en">HRD and E-Learning in the company ERP</span></h2>
+      <p class="stack"><span class="th">ผลงานทีม 5 คน ประกวดสื่อ AI ของบริษัท ปี 2569</span><span class="en">Team of five, company AI media contest, 2026</span></p>
+      <p><span class="th">พนักงานอยากได้ใบประกาศ 1 ใบ แต่ต้องผ่าน 2 ระบบ HRD ดูสิทธิ์และการอนุมัติ ส่วน E-Learning ดูการเรียนและการสอบ ทีมเราเล่าเรื่องนี้เป็นเกมพิกเซลชื่อ "ภารกิจคู่หู"</span><span class="en">An employee wants one certificate but has to get through two systems. HRD handles eligibility and approval, E-Learning handles lessons and exams. My team told that story as a pixel game called Mission Duo.</span></p>
+      <h3><span class="th">สิ่งที่สองระบบทำร่วมกัน</span><span class="en">What the two systems do together</span></h3>
+      <ul>
+        <li><span class="th">เตือนเมื่อสมัครอบรมวันชนกัน และส่งอนุมัติตามลำดับ</span><span class="en">Warn about clashing training dates and route approvals in order</span></li>
+        <li><span class="th">คุมโควตา และต้องบอกเหตุผลทุกครั้งที่ไม่อนุมัติ</span><span class="en">Enforce quotas and require a reason for every rejection</span></li>
+        <li><span class="th">ออกใบประกาศเฉพาะคนที่เรียนครบและสอบผ่าน</span><span class="en">Issue certificates only to people who finish the course and pass the exam</span></li>
+      </ul>
+    </div>
+    <figure class="shot">
+      <img src="img/mission-duo.jpg" width="1200" height="675" loading="lazy" alt="Mission Duo title screen: an employee between the HRD and E-Learning characters">
+      <figcaption><a href="https://claude.ai/artifact/TbN3rpiutsdRvCn7TuZAu4" target="_blank" rel="noopener"><span class="th">เปิดสไลด์ภารกิจคู่หู</span><span class="en">Open the Mission Duo slides</span></a> <span class="th">(5 หน้า มีคลิปและเสียง)</span><span class="en">(5 slides with video and sound, in Thai)</span></figcaption>
+    </figure>
+  </div>
+</section>
+
 <section class="case pink">
   <div class="wrap two">
     <div>
@@ -137,6 +167,10 @@
       <p class="stack">MCP, Python, PowerShell, PHP, SQL Server</p>
       <p><span class="th">เชื่อมขั้นตอนเขียนโค้ดเข้ากับ ERP ของบริษัทผ่าน MCP เปิดงาน จับเวลา โพสต์ความคืบหน้าพร้อมรูป และส่งตรวจได้จากหน้าต่างที่เขียนโค้ดอยู่</span><span class="en">I connected my development workflow to the company ERP through MCP. I can open a task, run its timer, post progress with screenshots and submit it for review without leaving the editor.</span></p>
       <p><span class="th">เคยแก้หน้าประเมินผลการปฏิบัติงานในระบบ HR ของหน่วยงานภาครัฐ และนำขึ้นระบบจริงแล้ว</span><span class="en">I've also shipped a fix to the performance evaluation screens of a public-sector HR system.</span></p>
+      <figure class="shot">
+        <img src="img/ai-team.jpg" width="948" height="484" loading="lazy" alt="Pixel-art office with the PM, Planner, Coder and Tester agents at their desks">
+        <figcaption><span class="th">หน้าแดชบอร์ดที่ทำไว้ดูทีม AI ทำงานสด ในภาพ Planner กำลังทำงาน</span><span class="en">The dashboard I made to watch the AI team live. Here the Planner is working.</span></figcaption>
+      </figure>
     </div>
     <div>
       <h3><span class="th">ทีม AI ที่สร้างไว้ช่วยแก้งาน</span><span class="en">The AI team I built to help with fixes</span></h3>
@@ -259,5 +293,6 @@
   </div>
 </footer>
 <script src="js/app.js"></script>
+<script src="js/modules.js"></script>
 </body>
 </html>

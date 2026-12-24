@@ -142,7 +142,7 @@ reset();
 render();
 
 /* ---------- Tabs ---------- */
-const tabs = [...document.querySelectorAll('[role="tab"]')];
+const tabs = [...document.querySelectorAll('.tabs [role="tab"]')];
 function selectTab(tab) {
   tabs.forEach((x) => {
     const on = x === tab;
