@@ -1,4 +1,5 @@
-/* Runs before the game: gives the demo its own save, skips to the animal choice for new players,
+/* Copyright (c) 2026 Nonthawat Thamwiset. All rights reserved. See LICENSE.
+   Runs before the game: gives the demo its own save, skips to the animal choice for new players,
    and adds touch controls that press the game's own keys. */
 (() => {
   const q = new URLSearchParams(location.search);
@@ -8,6 +9,12 @@
   try { store = window.localStorage; store.getItem('x'); } catch { store = null; }
   if (!q.get('open') && !store?.getItem(id('family'))) q.set('open', 'species');
   history.replaceState(null, '', `?${q}`);
+
+  // The copyright line shows on the loading screen and menus, not over the island.
+  setInterval(() => {
+    const g = window.__game;
+    document.documentElement.classList.toggle('playing', !!g?.isBooted && g.scene.isActive('Game'));
+  }, 300);
 
   if (!matchMedia('(pointer: coarse)').matches) return;
   document.documentElement.classList.add('touch');

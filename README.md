@@ -35,6 +35,11 @@ Add `?lang=en` or `?lang=th` to the address to link to one language.
 | `games/island/` | Built copy of Island of a Million Years, made by `games/build-island.sh` |
 | `img/` | Screenshots of my own games |
 
+## Copyright
+
+© 2026 Nonthawat Thamwiset. All rights reserved. You are welcome to read the code and play the demos,
+but not to reuse them without permission. See [LICENSE](LICENSE). Phaser is used under the MIT License.
+
 ## Contact
 
 nonthawat.nn62@gmail.com

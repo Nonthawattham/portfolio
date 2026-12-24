@@ -1,0 +1,36 @@
+Copyright (c) 2026 Nonthawat Thamwiset. All rights reserved.
+
+This repository is public so that people can read it and try the demos.
+That is not a licence to reuse it.
+
+You may:
+- view the site and play the games and demos on it
+- link to it
+
+Without written permission from the copyright holder you may not copy, modify,
+publish, distribute, host or sell any part of this repository, including the
+code, artwork, names and design of the game "Island of a Million Years"
+(games/island/).
+
+This notice does not limit rights that GitHub's Terms of Service give to
+GitHub users, or rights that the law gives you.
+
+Third-party work keeps its own licence:
+- games/island/phaser.min.js: Phaser, MIT License
+  (see games/island/PHASER-LICENSE.txt)
+
+Contact: nonthawat.nn62@gmail.com
+
+----------------------------------------------------------------------
+
+สงวนลิขสิทธิ์ (c) 2026 นนธวัช ธรรมวิเศษ
+
+เปิด repository นี้เป็นสาธารณะเพื่อให้อ่านและลองเล่นได้ ไม่ใช่การอนุญาตให้นำไปใช้ต่อ
+ดูเว็บ เล่นเกมและเดโมบนเว็บนี้ และแปะลิงก์ได้
+
+ห้ามคัดลอก ดัดแปลง เผยแพร่ แจกจ่าย นำไปโฮสต์ หรือขายส่วนใดส่วนหนึ่ง
+รวมถึงโค้ด ภาพ ชื่อ และการออกแบบของเกม "เกาะล้านปี" (games/island/)
+โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษรจากเจ้าของลิขสิทธิ์
+
+ประกาศนี้ไม่จำกัดสิทธิ์ที่ผู้ใช้ GitHub ได้รับตามข้อกำหนดของ GitHub หรือสิทธิ์ตามกฎหมาย
+งานของผู้อื่นใช้สัญญาอนุญาตเดิมของงานนั้น: Phaser ใช้ MIT License

@@ -9,6 +9,8 @@
   body { font-family: 'Leelawadee UI', 'Noto Sans Thai', Tahoma, sans-serif; color: #f1dfa4; -webkit-user-select: none; user-select: none; }
   #game { width: 100%; height: 100%; }
   #loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+  #rights { position: fixed; right: calc(10px + env(safe-area-inset-right)); bottom: 6px; margin: 0; font-size: 12px; color: #cfc29a; text-shadow: 0 1px 2px #000; pointer-events: none; }
+  .playing #rights { display: none; }
   #pad, #turn { display: none; }
   .touch #pad.on { display: block; }
   #pad > * { box-sizing: border-box; position: fixed; touch-action: none; border: 2px solid rgba(241, 223, 164, .6); background: rgba(20, 28, 20, .55); color: inherit; }
@@ -30,6 +32,7 @@
 <div id="loading">กำลังโหลด / Loading</div>
 <div id="game"></div>
 <p id="turn">หมุนจอแนวนอนจะเห็นชัดกว่า<br>Turn your phone sideways for a bigger view</p>
+<p id="rights">© 2026 Nonthawat Thamwiset. All rights reserved.</p>
 <div id="pad">
   <div id="stick"><div id="knob"></div></div>
   <button type="button" id="b-heavy" data-key="75">หนัก<br>Heavy</button>
@@ -37,8 +40,8 @@
   <button type="button" id="b-eat" data-key="69">กิน<br>Eat</button>
   <button type="button" id="b-quick" data-key="74">โจมตี<br>Attack</button>
 </div>
-<script src="start.js?v=1"></script>
+<script src="start.js?v=2"></script>
 <script src="phaser.min.js"></script>
-<script type="module" src="game.js?v=1"></script>
+<script type="module" src="game.js?v=2"></script>
 </body>
 </html>
