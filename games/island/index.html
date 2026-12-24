@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>เกาะล้านปี | Island of a Million Years</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #050a07; overflow: hidden; overscroll-behavior: none; }
+  body { font-family: 'Leelawadee UI', 'Noto Sans Thai', Tahoma, sans-serif; color: #f1dfa4; -webkit-user-select: none; user-select: none; }
+  #game { width: 100%; height: 100%; }
+  #loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+  #pad, #turn { display: none; }
+  .touch #pad.on { display: block; }
+  #pad > * { box-sizing: border-box; position: fixed; touch-action: none; border: 2px solid rgba(241, 223, 164, .6); background: rgba(20, 28, 20, .55); color: inherit; }
+  #pad #stick { left: calc(18px + env(safe-area-inset-left)); bottom: 18px; width: 128px; height: 128px; border-radius: 50%; background: rgba(20, 28, 20, .15); }
+  #knob { position: absolute; left: 39px; top: 39px; width: 50px; height: 50px; border-radius: 50%; background: #d8c48a; opacity: .55; pointer-events: none; }
+  #pad button { width: 66px; height: 66px; padding: 0; border-radius: 50%; font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1.15; }
+  #pad button.held { background: #d8c48a; color: #0a0f0b; }
+  #b-quick { right: calc(18px + env(safe-area-inset-right)); bottom: 18px; }
+  #b-eat { right: calc(96px + env(safe-area-inset-right)); bottom: 18px; }
+  #b-special { right: calc(18px + env(safe-area-inset-right)); bottom: 94px; }
+  #b-heavy { right: calc(96px + env(safe-area-inset-right)); bottom: 94px; }
+  @media (orientation: portrait) {
+    .touch #game { height: calc(100% - 190px); }
+    .touch #turn { display: block; position: fixed; top: 12px; left: 0; right: 0; margin: 0; text-align: center; font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+<div id="loading">กำลังโหลด / Loading</div>
+<div id="game"></div>
+<p id="turn">หมุนจอแนวนอนจะเห็นชัดกว่า<br>Turn your phone sideways for a bigger view</p>
+<div id="pad">
+  <div id="stick"><div id="knob"></div></div>
+  <button type="button" id="b-heavy" data-key="75">หนัก<br>Heavy</button>
+  <button type="button" id="b-special" data-key="32">พิเศษ<br>Special</button>
+  <button type="button" id="b-eat" data-key="69">กิน<br>Eat</button>
+  <button type="button" id="b-quick" data-key="74">โจมตี<br>Attack</button>
+</div>
+<script src="start.js?v=1"></script>
+<script src="phaser.min.js"></script>
+<script type="module" src="game.js?v=1"></script>
+</body>
+</html>

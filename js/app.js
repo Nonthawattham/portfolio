@@ -47,6 +47,32 @@ tabs.forEach((tab, i) => {
   });
 });
 
+/* ---------- Playable game ---------- */
+// The game (about 1.6 MB) loads only when asked for. Phones open it on its own page, where there is room for touch controls.
+$('play-start').addEventListener('click', (e) => {
+  if (matchMedia('(pointer: coarse)').matches || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  const frame = document.createElement('iframe');
+  frame.src = 'games/island/';
+  frame.title = 'Island of a Million Years';
+  frame.allow = 'fullscreen';
+  frame.addEventListener('load', () => frame.contentWindow.focus());
+  $('stage').append(frame);
+  $('stage').classList.add('on');
+  $('play-stop').hidden = false;
+});
+$('play-stop').addEventListener('click', () => {
+  $('stage').querySelector('iframe')?.remove();
+  $('stage').classList.remove('on');
+  $('play-stop').hidden = true;
+  $('play-start').focus();
+});
+// Scrolled away = paused.
+new IntersectionObserver(([entry]) => {
+  const loop = $('stage').querySelector('iframe')?.contentWindow?.__game?.loop;
+  if (loop) loop[entry.isIntersecting ? 'wake' : 'sleep']();
+}, { threshold: 0.05 }).observe($('stage'));
+
 /* ---------- Thai encoding ---------- */
 /** TIS-620 stores U+0E01..U+0E5B at 0xA1..0xFB, one byte each. Returns null if a character has no byte. */
 function toTis620(text) {

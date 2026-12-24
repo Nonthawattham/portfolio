@@ -1,5 +1,6 @@
 'use strict';
 /* A small working system: enrolment, online course and graduation share one student record.
+   The medicine tab is a second, staff-side system for exam results.
    It runs entirely in the browser and was written for this site. No client code or data. */
 (() => {
   const KEY = 'demo-system-1';
@@ -55,11 +56,20 @@
   ];
   const PASS_SCORE = 2;
 
+  // Comprehensive exam: a separate, staff-side system with its own students.
+  const PARTS = [x('ปรนัย', 'MCQ'), x('อัตนัย', 'MEQ'), x('ปฏิบัติ', 'OSCE')];
+  const EXAMINEES = [x('นศพ. ก', 'Student A'), x('นศพ. ข', 'Student B'), x('นศพ. ค', 'Student C'), x('นศพ. ง', 'Student D')];
+  const SAMPLE = [['72', '64', '70'], ['81', '', '66'], ['108', '75', '61'], ['68', '71', '57.99']];
+  const RESULT = {
+    pass: x('ผ่าน', 'Pass'), fail: x('ไม่ผ่าน', 'Fail'), wait: x('รอผล', 'Pending'), error: x('คะแนนผิด', 'Invalid'),
+  };
+
   /* ---------- State ---------- */
   const fresh = () => ({
     tab: 'enrol', enrol: {}, bills: 0, watched: [0, 0, 0], lesson: 0,
     attempts: 0, score: null, passed: false, graded: false,
     book: true, step: 0, returnTo: null, history: [], trace: [], msg: null,
+    med: { stage: 'start', scores: [], cuts: ['60', '60', '58'], published: null, who: 0, round: 1 },
   });
   let s = fresh();
   try {
@@ -110,8 +120,60 @@
     ];
   }
 
+  /* ---------- Exam results ---------- */
+  const inRange = (v) => /^\d{1,3}(\.\d{1,2})?$/.test(v) && Number(v) <= 100;
+  /** A blank score is "pending", never "fail". Scores are compared as entered, without rounding. */
+  function partResult(v, cut) {
+    if (v === '') return 'wait';
+    if (!inRange(v) || !inRange(cut)) return 'error';
+    return Number(v) >= Number(cut) ? 'pass' : 'fail';
+  }
+  function overall(row, cuts) {
+    const all = row.map((v, i) => partResult(v, cuts[i]));
+    return ['error', 'fail', 'wait'].find((r) => all.includes(r)) || 'pass';
+  }
+  const medErrors = () => s.med.cuts.filter((c) => !inRange(c)).length
+    + s.med.scores.flat().filter((v) => v !== '' && !inRange(v)).length;
+  const medCount = (scores, r) => scores.filter((row) => overall(row, s.med.cuts) === r).length;
+
   /* ---------- Actions ---------- */
   const ACTIONS = {
+    medImport() {
+      s.med = { ...fresh().med, stage: 'entry', scores: SAMPLE.map((r) => [...r]) };
+      say('นำเข้าแล้ว 4 คน พบคะแนนผิด 1 ช่อง แก้ก่อนประกาศ', '4 students imported. 1 score is invalid and must be fixed.', true);
+      trace(x('นำเข้าคะแนน', 'Import scores'), [
+        pass('รหัสนักศึกษาตรงกับรายชื่อผู้สอบทุกคน', 'Every student ID is on the exam list'),
+        fail('มีคะแนนเกิน 100', 'One score is over 100'),
+        pass('ช่องว่างเก็บเป็นค่าว่าง ไม่ใช่ 0', 'A blank is stored as empty, not as 0'),
+      ], 'INSERT INTO exam_score (exam_id, std_id, part_id, score)\nVALUES (?, ?, ?, ?)', [1, 'B', 2, null]);
+    },
+    medPublish() {
+      if (medErrors()) return;
+      const { scores, cuts, published } = s.med;
+      const again = !!published;
+      s.med.published = scores.map((r) => [...r]);
+      s.med.stage = 'published';
+      const n = medCount(scores, 'pass');
+      say(`ประกาศผลแล้ว ผ่าน ${n} จาก ${scores.length} คน`, `Published. ${n} of ${scores.length} passed.`);
+      trace(again ? x('ประกาศผลสอบแก้ตัว', 'Publish the retake') : x('ประกาศผลสอบ', 'Publish results'), [
+        pass('ไม่มีคะแนนนอกช่วง 0 ถึง 100', 'No score outside 0 to 100'),
+        pass(`เทียบเกณฑ์ ${cuts.join(' / ')} โดยไม่ปัดเศษ`, `Compared with ${cuts.join(' / ')}, no rounding`),
+        pass(`รอผล ${medCount(scores, 'wait')} คน ไม่นับเป็นไม่ผ่าน`, `${medCount(scores, 'wait')} pending, not counted as failed`),
+      ], 'BEGIN TRANSACTION;\nUPDATE exam_result SET is_current = 0\nWHERE exam_id = ?;\nINSERT INTO exam_result (exam_id, round_no, std_id, result, is_current)\nSELECT exam_id, ?, std_id, result, 1\nFROM vw_exam_summary WHERE exam_id = ?;\nCOMMIT', [1, s.med.round, 1]);
+    },
+    medView(i) {
+      s.med.who = Number(i);
+      trace(x(`${EXAMINEES[i].th} เปิดดูผล`, `${EXAMINEES[i].en} opens the result`), [
+        pass('ผลประกาศแล้ว', 'Results are published'), pass('เปิดได้เฉพาะผลของตัวเอง', 'Can open only their own result'),
+      ], 'SELECT part_id, score, result FROM vw_my_exam_result\nWHERE exam_id = ? AND std_id = ?', [1, 'ABCD'[i]]);
+    },
+    medRetake() {
+      s.med.stage = 'entry';
+      s.med.round += 1;
+      say('เปิดให้กรอกเฉพาะส่วนที่ยังไม่ผ่าน ส่วนที่ผ่านแล้วล็อกไว้', 'Only parts not yet passed are open. Passed parts stay locked.');
+      trace(x('เปิดสอบแก้ตัว', 'Open the retake'), [pass('เลือกเฉพาะส่วนที่ไม่ผ่านหรือรอผล', 'Only failed or pending parts selected')],
+        'INSERT INTO exam_retake (exam_id, std_id, part_id, round_no)\nSELECT exam_id, std_id, part_id, ?\nFROM vw_exam_part_result\nWHERE exam_id = ? AND result IN (?, ?)', [s.med.round, 1, 'fail', 'pending']);
+    },
     add(id) {
       const c = course(id);
       if (s.enrol[id]) return;
@@ -381,10 +443,58 @@
     return `<h3>${both(x('คำร้องขอสำเร็จการศึกษา', 'Graduation request'))}</h3>${steps(GRAD_STEPS, s.step)}${body}${log}`;
   }
 
+  const badge = (r) => `<b class="res ${r}">${both(RESULT[r])}</b>`;
+
+  function medView() {
+    const { stage, scores, cuts, published, who } = s.med;
+    const title = `<h3>${both(x('ผลสอบประมวลความรู้', 'Comprehensive exam results'))}</h3>`;
+    if (stage === 'start') {
+      return `${title}<p>${both(x('คุณเป็นเจ้าหน้าที่คณะแพทย์ มีไฟล์คะแนนสอบ 3 ส่วนของนักศึกษา 4 คน นำเข้า ตรวจ แล้วประกาศผล',
+        'You are staff at a faculty of medicine with a score file: 4 students, 3 exam parts. Import it, check it, then publish.'))}</p>
+        <div class="act">${btn('medImport', x('นำเข้าไฟล์ตัวอย่าง', 'Import the sample file'), { cls: 'go' })}</div>`;
+    }
+    if (stage === 'published') {
+      const open = published.some((r) => overall(r, cuts) !== 'pass');
+      const row = published[who];
+      return `${title}<p>${both(x('ตอนนี้คุณเป็นนักศึกษา เลือกว่าเป็นใคร จะเห็นเฉพาะผลของตัวเอง', 'Now you are a student. Pick one and see only that result.'))}</p>
+        <div class="act who">${EXAMINEES.map((e, i) => `<button type="button" data-do="medView" data-arg="${i}" aria-pressed="${i === who}">${both(e)}</button>`).join('')}</div>
+        <div class="result"><h4>${both(EXAMINEES[who])} ${badge(overall(row, cuts))}</h4>
+        <table><thead><tr><th scope="col">${both(x('ส่วนที่สอบ', 'Part'))}</th><th scope="col">${both(x('คะแนน', 'Score'))}</th><th scope="col">${both(x('เกณฑ์', 'Pass mark'))}</th><th scope="col">${both(x('ผล', 'Result'))}</th></tr></thead>
+        <tbody>${PARTS.map((p, i) => `<tr><td>${both(p)}</td><td>${esc(row[i]) || '-'}</td><td>${esc(cuts[i])}</td><td>${badge(partResult(row[i], cuts[i]))}</td></tr>`).join('')}</tbody></table></div>
+        <div class="act">${open ? btn('medRetake', x('กลับเป็นเจ้าหน้าที่ เปิดสอบแก้ตัว', 'Back to staff: open the retake'), { cls: 'go' })
+          : `<p>${both(x('ผ่านครบทุกคนแล้ว', 'Everyone has passed.'))}</p>${btn('medImport', x('นำเข้าใหม่อีกรอบ', 'Import again'))}`}</div>`;
+    }
+    const input = (kind, r, c, v, label, off) =>
+      `<input type="text" inputmode="decimal" maxlength="6" data-${kind}="${r},${c}" value="${esc(v)}" aria-label="${esc(label)}"${off ? ' disabled' : ''}>`;
+    const locked = (r, c) => !!published && partResult(published[r][c], cuts[c]) === 'pass';
+    return `${title}<p>${both(published ? x('กรอกคะแนนสอบแก้ตัว ช่องที่ผ่านแล้วแก้ไม่ได้', 'Enter the retake scores. Passed parts cannot be changed.')
+      : x('ช่องแดงคือคะแนนผิด ลองแก้คะแนนหรือเกณฑ์ผ่านดู ผลเปลี่ยนทันที', 'Red means invalid. Change a score or a pass mark and the result updates at once.'))}</p>
+      <div class="scores"><table><thead><tr><th scope="col">${both(x('นักศึกษา', 'Student'))}</th>${PARTS.map((p) => `<th scope="col">${both(p)}</th>`).join('')}<th scope="col">${both(x('ผล', 'Result'))}</th></tr></thead>
+      <tbody><tr class="cut"><th scope="row">${both(x('เกณฑ์ผ่าน', 'Pass mark'))}</th>${cuts.map((v, c) => `<td>${input('cut', 0, c, v, `${PARTS[c].en} pass mark`, !!published)}</td>`).join('')}<td></td></tr>
+      ${scores.map((row, r) => `<tr><th scope="row">${both(EXAMINEES[r])}</th>${row.map((v, c) => `<td>${input('score', r, c, v, `${EXAMINEES[r].en} ${PARTS[c].en}`, locked(r, c))}</td>`).join('')}<td data-res="${r}"></td></tr>`).join('')}</tbody></table></div>
+      <div class="act">${btn('medPublish', x('ประกาศผล', 'Publish results'), { cls: 'go' })}<p id="med-note"></p></div>`;
+  }
+  /** Updates results while typing, without redrawing the inputs. */
+  function paintScores() {
+    const view = $('app-view');
+    if (!view.querySelector('.scores')) return;
+    const { scores, cuts } = s.med;
+    view.querySelectorAll('[data-res]').forEach((td) => { td.innerHTML = badge(overall(scores[td.dataset.res], cuts)); });
+    view.querySelectorAll('.scores input').forEach((el) => {
+      const [r, c] = (el.dataset.score || el.dataset.cut).split(',');
+      const v = el.dataset.score ? scores[r][c] : cuts[c];
+      el.setAttribute('aria-invalid', String(el.dataset.score ? v !== '' && !inRange(v) : !inRange(v)));
+    });
+    const n = medErrors();
+    view.querySelector('[data-do="medPublish"]').disabled = n > 0;
+    $('med-note').innerHTML = n ? both(x(`ยังประกาศไม่ได้ คะแนนผิด ${n} ช่อง (ต้องเป็น 0 ถึง 100)`, `Cannot publish yet: ${n} invalid (must be 0 to 100)`)) : '';
+  }
+
   const TABS = [
     ['enrol', 'blue', x('ลงทะเบียน', 'Enrolment'), enrolView],
     ['learn', 'yellow', x('เรียนออนไลน์', 'Online course'), learnView],
     ['grad', 'pink', x('ขอจบ', 'Graduation'), gradView],
+    ['med', 'green', x('คณะแพทย์', 'Medicine'), medView],
   ];
 
   function traceView() {
@@ -412,7 +522,7 @@
         <div><dt>${both(x('ชื่อ', 'Name'))}</dt><dd>${both(x('นางสาวตัวอย่าง ใจดี', 'Ms. Sample Jaidee'))}</dd></div>
         <div><dt>${both(x('รหัสนักศึกษา', 'Student ID'))}</dt><dd>0000000001</dd></div>
         <div><dt>${both(x('หน่วยกิตสะสม', 'Credits'))}</dt><dd>${credits()} / ${NEEDED}</dd></div></dl>
-      ${steps(TABS.map((v) => v[2]), now)}
+      ${steps(TABS.slice(0, 3).map((v) => v[2]), now)}
       <div class="task-btns">${btn('go', next[1], { cls: 'go', arg: next[0] })}</div>
       ${end ? `<div class="stamp">${both(x('อนุมัติจบ', 'Approved'))}</div>` : ''}`;
     // Redraw only on change, so the stamp lands once.
@@ -434,6 +544,7 @@
     $('app-trace').innerHTML = traceView();
     cardView();
     paintPlayer();
+    paintScores();
     save();
   }
 
@@ -456,6 +567,15 @@
       : [...view.querySelectorAll('button:not(:disabled)')].find((n) => n.dataset.arg === arg && arg !== '')
         || view.querySelector(`[data-do="${action}"]:not(:disabled)`) || view.querySelector('.go:not(:disabled)') || view.querySelector('button:not(:disabled)');
     if (target) target.focus({ preventScroll: true });
+  });
+  $('app-view').addEventListener('input', (e) => {
+    const { score, cut } = e.target.dataset;
+    if (!score && !cut) return;
+    const [r, c] = (score || cut).split(',');
+    const v = e.target.value.trim();
+    if (score) s.med.scores[r][c] = v; else s.med.cuts[c] = v;
+    paintScores();
+    save();
   });
   document.addEventListener('submit', (e) => {
     const action = e.target.dataset.form;

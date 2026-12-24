@@ -158,6 +158,21 @@ button { cursor: pointer; }
 .certificate { border: 6px double var(--ink); text-align: center; }
 .certificate p { margin-inline: auto; }
 .letter { border: 1.5px solid var(--ink); padding-bottom: 6rem; }
+.scores, .result { background: #fff; border: 1.5px solid var(--ink); padding: .4rem 1rem .8rem; margin-top: 1rem; }
+.result { padding-top: 1rem; }
+.result h4 { margin: 0 0 .4rem; }
+.scores th, .scores td { padding: .4rem .4rem .4rem 0; }
+.scores tbody th { font-weight: 500; }
+.scores tr:last-child > * { border-bottom: 0; }
+.scores .cut > * { background: #f3f6fe; }
+.scores input { width: 100%; max-width: 5.5rem; padding: .3rem .5rem; border: 1px solid #7f89ad; border-radius: 4px; background: #fff; font-variant-numeric: tabular-nums; }
+.scores input:disabled { background: none; border-color: transparent; color: var(--text); opacity: 1; }
+.scores input[aria-invalid="true"] { border: 2px solid var(--stamp); background: #fde4e8; }
+.res { white-space: nowrap; font-weight: 600; }
+.res.pass { color: #17653a; }
+.res.fail, .res.error { color: var(--stamp); }
+.res.wait { color: #7a5200; }
+#app-panel .who button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 .behind { background: #fff; border-left: 1.5px solid var(--ink); padding: clamp(1rem, 2.5vw, 1.8rem) 1.2rem; min-width: 0; }
 #app-trace { max-height: 46rem; overflow-y: auto; }
 #app-trace details { border-top: 1px solid var(--line); padding: .6rem 0; }
@@ -216,6 +231,22 @@ pre ins { background: #ddf2e3; margin-top: .5rem; }
 .games { background: var(--ink); color: #eef1ff; padding-block: clamp(3.2rem, 7vw, 5.5rem); }
 .games h2, .games h3, .games a { color: #fff; }
 .games :focus-visible { outline-color: var(--yellow); }
+.playable { margin-top: 2.2rem; }
+.stage { position: relative; aspect-ratio: 16/9; background: #050a07; }
+.stage img, .stage iframe { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.stage.on img, .stage.on .start { visibility: hidden; }
+.games .start { position: absolute; left: 50%; bottom: 8%; transform: translateX(-50%); width: max-content; max-width: 90%; padding: .8rem 1.5rem; background: var(--yellow); color: var(--ink); font-weight: 600; font-size: 1.15rem; text-align: center; text-decoration: none; border-radius: 4px; }
+.games .start:hover { background: #fff; }
+.stage-info { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1rem 2.5rem; margin-top: 1.1rem; }
+.stage-info h3 { font-size: 1.7rem; }
+.stage-links { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; margin-top: .8rem; }
+#play-stop { padding: .45rem 1rem; background: none; border: 1.5px solid #fff; border-radius: 4px; color: #fff; }
+#play-stop[hidden] { display: none; }
+.keys { margin: .3rem 0 0; }
+.keys div { display: grid; grid-template-columns: 5.5rem 1fr; gap: .8rem; padding: .35rem 0; border-bottom: 1px solid #5463b5; }
+.keys dt { font-weight: 600; }
+.keys dd { margin: 0; }
+.playable + .game-grid { margin-top: 3.2rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .game-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 1.8rem; margin-top: 2.2rem; }
 .game-grid img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; }
 .game-grid h3 { margin-top: .9rem; font-size: 1.25rem; }
@@ -237,7 +268,7 @@ footer { background: var(--yellow); padding-block: clamp(3rem, 6vw, 4.5rem); }
 .mail { font: 600 clamp(1.15rem, 3.4vw, 1.8rem) var(--head); overflow-wrap: anywhere; }
 
 @media (max-width: 880px) {
-  .hero, .two, .three, .game-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero, .two, .three, .game-grid, .playable + .game-grid, .stage-info { grid-template-columns: minmax(0, 1fr); }
   .big { display: block; }
   #app-panel { grid-template-columns: minmax(0, 1fr); }
   .app-main { min-height: 0; }
@@ -249,8 +280,11 @@ footer { background: var(--yellow); padding-block: clamp(3rem, 6vw, 4.5rem); }
   .top nav { order: 3; width: 100%; justify-content: space-between; gap: .5rem; }
   .sheet { --s: 5px; padding: 1.1rem; }
   .folder-tabs { gap: .3rem; }
-  .folder-tabs button { padding: .5rem; }
-  .folder-tabs b { font-size: .95rem; }
+  .folder-tabs button { padding: .5rem .35rem; min-width: 0; }
+  .folder-tabs b { font-size: .84rem; }
+  .scores, .result { padding-inline: .6rem; }
+  .scores th, .scores td, .result th, .result td { font-size: .92rem; }
+  .scores input { padding-inline: .3rem; }
   #card .stamp { position: static; width: max-content; margin: 1rem 0 0 auto; }
   .courses li { flex-wrap: wrap; gap: .3rem .8rem; }
   .courses div { flex-basis: 100%; }
@@ -270,3 +304,4 @@ footer { background: var(--yellow); padding-block: clamp(3rem, 6vw, 4.5rem); }
   body:has(#letter) :is(.system h2, .system .lead, .system .note, .folder-tabs, .behind, .msg, #app-view > :not(.letter)) { display: none; }
   body:has(#letter) #app-panel { display: block; border: 0; background: none; }
 }
+@media (pointer: coarse) { .keys { display: none; } }
