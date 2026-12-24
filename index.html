@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="th" data-lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>นนธวัช ธรรมวิเศษ | โปรแกรมเมอร์ PHP / SQL Server</title>
+<meta name="description" content="Portfolio of Nonthawat Thamwiset, a PHP and SQL Server programmer working on student information, e-learning and ERP-connected systems.">
+<meta property="og:title" content="Nonthawat Thamwiset, PHP / SQL Server programmer">
+<meta property="og:description" content="Student information systems, e-learning, legacy PHP migration and AI-assisted development. Includes a working approval-flow demo.">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>
+(function () {
+  var q = new URLSearchParams(location.search).get('lang'), s = null;
+  try { s = localStorage.getItem('lang'); } catch (e) {}
+  var l = q || s || ((navigator.language || '').indexOf('th') === 0 ? 'th' : 'en');
+  if (l !== 'en') l = 'th';
+  document.documentElement.lang = l;
+  document.documentElement.dataset.lang = l;
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main"><span class="th">ข้ามไปเนื้อหา</span><span class="en">Skip to content</span></a>
+
+<header class="top wrap">
+  <a class="name" href="#main"><span class="th">นนธวัช ธรรมวิเศษ</span><span class="en">Nonthawat Thamwiset</span></a>
+  <nav aria-label="Main">
+    <a href="#work"><span class="th">ผลงาน</span><span class="en">Work</span></a>
+    <a href="#games"><span class="th">เกม</span><span class="en">Games</span></a>
+    <a href="#background"><span class="th">ประวัติ</span><span class="en">Background</span></a>
+    <a href="#contact"><span class="th">ติดต่อ</span><span class="en">Contact</span></a>
+  </nav>
+  <button id="lang" type="button"><span class="th" lang="en">English</span><span class="en" lang="th">ภาษาไทย</span></button>
+</header>
+
+<main id="main">
+<section class="hero wrap">
+  <div class="intro">
+    <h1><span class="th"><span class="unit">ลงทะเบียน ขอจบ</span> <span class="unit">เรียนออนไลน์</span> <span class="unit">เขียนและดูแลระบบ</span><span class="unit">ที่อยู่เบื้องหลัง</span></span><span class="en">Enrolment, graduation, online courses. <span class="unit">I build and fix</span> the systems behind them.</span></h1>
+    <p class="lead"><span class="th">โปรแกรมเมอร์ PHP และ SQL Server ที่ BizPotential ดูแลระบบบริการการศึกษาของมหาวิทยาลัยรัฐหลายแห่ง ตั้งแต่ตุลาคม 2568 รับงานมาแล้วกว่า 300 งาน ตั้งแต่หาสาเหตุ แก้ ทดสอบ จนขึ้นระบบจริง</span><span class="en">I'm a PHP and SQL Server programmer at BizPotential, working on student information systems for several Thai public universities. Since October 2025 I've handled more than 300 tasks, from finding the cause through fixing, testing and release.</span></p>
+    <p class="actions"><a class="btn" href="mailto:nonthawat.nn62@gmail.com"><span class="th">ส่งอีเมล</span><span class="en">Email me</span></a> <a href="#work"><span class="th">ดูผลงาน</span><span class="en">See the work</span></a></p>
+  </div>
+
+  <section class="demo" id="demo" aria-labelledby="demo-title">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2 id="demo-title"><span class="th">คำร้องขอสำเร็จการศึกษา</span><span class="en">Graduation request</span></h2>
+        <p><span class="th">ตัวอย่างกดใช้ได้จริง ข้อมูลสมมุติทั้งหมด</span><span class="en">Working demo. All data is made up.</span></p>
+      </div>
+      <dl class="fields">
+        <div><dt><span class="th">ชื่อ</span><span class="en">Name</span></dt><dd><span class="th">นางสาวตัวอย่าง ใจดี</span><span class="en">Ms. Sample Jaidee</span></dd></div>
+        <div><dt><span class="th">รหัสนักศึกษา</span><span class="en">Student ID</span></dt><dd>0000000001</dd></div>
+      </dl>
+      <ol class="steps" id="steps"></ol>
+      <div class="desk">
+        <div class="task" id="task" aria-live="polite"></div>
+        <div class="stamp" id="stamp" hidden><span class="th">อนุมัติจบ</span><span class="en">Approved</span></div>
+      </div>
+      <details class="log"><summary><span class="th">ประวัติการดำเนินการ</span><span class="en">History</span> (<span id="log-n">0</span>)</summary><ol id="log"></ol></details>
+    </div>
+  </section>
+</section>
+
+<div id="work">
+<section class="case blue">
+  <div class="wrap two">
+    <div>
+      <h2><span class="th">ระบบบริการการศึกษา</span><span class="en">Student information systems</span></h2>
+      <p class="stack">PHP 5.6 / 8.x, SQL Server, jQuery, Bootstrap, IIS</p>
+      <p><span class="th">ระบบขอสำเร็จการศึกษาเป็นงานที่ทำลึกที่สุด คำร้องหนึ่งใบผ่านหลายหน่วยงาน แต่ละหน่วยงานส่งกลับได้ และต้องดูย้อนหลังได้ว่าใครทำอะไรเมื่อไร</span><span class="en">The graduation process is the part I know best. One request passes through several offices, any of them can send it back, and staff need to see later who did what and when.</span></p>
+      <p><span class="th">ใบคำร้องด้านบนย่อมาจากโจทย์นี้ เขียนขึ้นใหม่ทั้งหมด ไม่ใช้โค้ดหรือหน้าจอของลูกค้า</span><span class="en">The request form at the top of this page is a small version of that problem, written from scratch with no client code or screens.</span></p>
+    </div>
+    <div>
+      <h3><span class="th">ส่วนที่ทำในระบบขอจบ</span><span class="en">What I worked on in graduation</span></h3>
+      <ul>
+        <li><span class="th">ช่วงเวลาเปิดปิดรับคำร้อง และการตรวจเกณฑ์จบอัตโนมัติ</span><span class="en">Request periods and automatic checks against graduation criteria</span></li>
+        <li><span class="th">อนุมัติหลายขั้น ส่งกลับแก้ไข ย้อนขั้นตอน พร้อมประวัติทุกครั้ง</span><span class="en">Multi-step approval, send-back and rollback, each with a history record</span></li>
+        <li><span class="th">เอกสาร PDF ภาษาไทยพร้อมลายเซ็น และรายงานติดตาม</span><span class="en">Thai PDF documents with signatures, and tracking reports</span></li>
+      </ul>
+      <h3><span class="th">โมดูลอื่นที่เคยแก้หรือพัฒนา</span><span class="en">Other modules I have fixed or built</span></h3>
+      <p><span class="th">ทะเบียนประวัตินักศึกษา การเงินและใบเสร็จ กองทุนกู้ยืม ทุนการศึกษา รับสมัคร หอสมุด วิชาทหาร แบบประเมิน และแดชบอร์ดผู้บริหาร</span><span class="en">Student records, finance and receipts, student loans, scholarships, admissions, library, military training, evaluations and executive dashboards.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="case yellow">
+  <div class="wrap two">
+    <div>
+      <h2>E-Learning</h2>
+      <p class="stack">PHP MVC, REST API, JWT, SQL Server</p>
+      <p><span class="th">ร่วมพัฒนาแพลตฟอร์มเรียนออนไลน์ของหน่วยงานภาครัฐแห่งหนึ่งกับทีม เน้นส่วนที่ผู้เรียนใช้เก็บผลงานและหน่วยกิตของตัวเอง</span><span class="en">I worked with a team on an online learning platform for a public-sector organisation, mainly on the pages where learners keep their work and credits.</span></p>
+      <ul>
+        <li><span class="th">แฟ้มผลงานผู้เรียน อัปโหลดไฟล์ และแท็บเกียรติบัตร</span><span class="en">Learner portfolio with file upload and a certificates tab</span></li>
+        <li><span class="th">หน้าคลังหน่วยกิต (Credit Bank)</span><span class="en">Credit Bank page</span></li>
+        <li><span class="th">ต่ออายุ token อัตโนมัติเมื่อ API ตอบ 401 ผู้เรียนไม่หลุดกลางคัน</span><span class="en">Automatic token refresh when the API returns 401, so learners aren't dropped mid-session</span></li>
+        <li><span class="th">ตรวจช่องบังคับแบบเดียวกันทั้งเว็บ</span><span class="en">One required-field check shared across the site's forms</span></li>
+      </ul>
+    </div>
+    <figure class="mock">
+      <div class="mock-body">
+        <div class="tabs" role="tablist" aria-label="Portfolio">
+          <button type="button" role="tab" id="t-credit" aria-controls="p-credit" aria-selected="true"><span class="th">คลังหน่วยกิต</span><span class="en">Credit Bank</span></button>
+          <button type="button" role="tab" id="t-cert" aria-controls="p-cert" aria-selected="false" tabindex="-1"><span class="th">เกียรติบัตร</span><span class="en">Certificates</span></button>
+        </div>
+        <div role="tabpanel" id="p-credit" aria-labelledby="t-credit">
+          <table>
+            <thead><tr><th scope="col"><span class="th">วิชา</span><span class="en">Course</span></th><th scope="col"><span class="th">หน่วยกิต</span><span class="en">Credits</span></th></tr></thead>
+            <tbody>
+              <tr><td><span class="th">การใช้ข้อมูลเบื้องต้น</span><span class="en">Data basics</span></td><td>3</td></tr>
+              <tr><td><span class="th">ภาษาอังกฤษเพื่อการทำงาน</span><span class="en">English for work</span></td><td>2</td></tr>
+              <tr><td><span class="th">ความปลอดภัยไซเบอร์</span><span class="en">Cyber safety</span></td><td>1</td></tr>
+            </tbody>
+            <tfoot><tr><td><span class="th">รวม</span><span class="en">Total</span></td><td>6</td></tr></tfoot>
+          </table>
+        </div>
+        <div role="tabpanel" id="p-cert" aria-labelledby="t-cert" hidden>
+          <ul class="certs">
+            <li><span class="th">การใช้ข้อมูลเบื้องต้น</span><span class="en">Data basics</span></li>
+            <li><span class="th">ความปลอดภัยไซเบอร์</span><span class="en">Cyber safety</span></li>
+          </ul>
+        </div>
+      </div>
+      <figcaption><span class="th">ภาพจำลองแนวคิด ไม่ใช่หน้าจอจริงของลูกค้า</span><span class="en">Illustrative mockup, not a client screen.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="case pink">
+  <div class="wrap two">
+    <div>
+      <h2><span class="th">เชื่อมงานเข้ากับ ERP ของบริษัท</span><span class="en">Working with the company ERP</span></h2>
+      <p class="stack">MCP, Python, PowerShell, PHP, SQL Server</p>
+      <p><span class="th">เชื่อมขั้นตอนเขียนโค้ดเข้ากับ ERP ของบริษัทผ่าน MCP เปิดงาน จับเวลา โพสต์ความคืบหน้าพร้อมรูป และส่งตรวจได้จากหน้าต่างที่เขียนโค้ดอยู่</span><span class="en">I connected my development workflow to the company ERP through MCP. I can open a task, run its timer, post progress with screenshots and submit it for review without leaving the editor.</span></p>
+      <p><span class="th">เคยแก้หน้าประเมินผลการปฏิบัติงานในระบบ HR ของหน่วยงานภาครัฐ และนำขึ้นระบบจริงแล้ว</span><span class="en">I've also shipped a fix to the performance evaluation screens of a public-sector HR system.</span></p>
+    </div>
+    <div>
+      <h3><span class="th">ทีม AI ที่สร้างไว้ช่วยแก้งาน</span><span class="en">The AI team I built to help with fixes</span></h3>
+      <p><span class="th">ใช้ Claude Code แยกหน้าที่เป็น 4 ตัว ตัวที่ตรวจไม่มีหน้าที่แก้โค้ด และทุกไฟล์ถูกสำรองก่อนแก้ ส่วนการตัดสินใจและความรับผิดชอบยังเป็นของคน</span><span class="en">It runs on Claude Code and splits the work between four agents. The tester never fixes code itself, and files are backed up before each edit. The decisions and the responsibility stay with me.</span></p>
+      <ol class="pipe">
+        <li><b>PM</b><span><span class="th">ประเมินขนาดงานและเลือกขั้นตอน</span><span class="en">Sizes the task and picks the process</span></span></li>
+        <li><b>Planner</b><span><span class="th">หาสาเหตุและเขียนแผนแก้</span><span class="en">Finds the cause and writes the plan</span></span></li>
+        <li><b>Coder</b><span><span class="th">แก้ตามแผนเท่านั้น</span><span class="en">Changes only what the plan says</span></span></li>
+        <li><b>Tester</b><span><span class="th">ตรวจเทียบกับแผน ไม่ผ่านคือหยุด</span><span class="en">Checks against the plan, stops on failure</span></span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="case green">
+  <div class="wrap two">
+    <div>
+      <h2><span class="th">ย้ายระบบเก่าไป PHP 8.5</span><span class="en">Moving legacy code to PHP 8.5</span></h2>
+      <p class="stack"><span class="th">PHP 5.6 ไป 8.5 บนเครื่องทดสอบ</span><span class="en">PHP 5.6 to 8.5, on the staging server</span></p>
+      <p><span class="th">แก้โค้ดที่ PHP รุ่นใหม่ตัดออกไปแล้วกว่า 400 ไฟล์ จากนั้นไล่ทดสอบกว่า 700 หน้า ตัวอย่างที่เจอบ่อยคือ constructor แบบ PHP 4 ซึ่ง PHP 8 ไม่เรียกให้แล้ว object เลยถูกสร้างโดยไม่มีค่าเริ่มต้น และ error ไปโผล่ที่อื่น</span><span class="en">I fixed more than 400 files that used syntax newer PHP has dropped, then tested over 700 pages. A common case was the PHP 4 constructor. PHP 8 no longer calls it, so the object starts empty and the error shows up somewhere else.</span></p>
+<pre tabindex="0"><code><del>class Report {
+  function Report($db) { $this->db = $db; }
+}</del><ins>class Report {
+  function __construct($db) { $this->db = $db; }
+}</ins></code></pre>
+      <p class="note"><span class="th">โค้ดตัวอย่างเขียนขึ้นสำหรับหน้านี้</span><span class="en">Example written for this page.</span></p>
+    </div>
+    <div>
+      <h3><span class="th">ทำไมภาษาไทยถึงเพี้ยน</span><span class="en">Why Thai text turns to garbage</span></h3>
+      <p><span class="th">ระบบเก่าเก็บภาษาไทยแบบ TIS-620 ระบบใหม่ใช้ UTF-8 อ่านผิดชุดเมื่อไรก็เพี้ยน ลองพิมพ์ดู</span><span class="en">Older systems store Thai as TIS-620, newer ones as UTF-8. Read one as the other and it breaks. Try typing some Thai.</span></p>
+      <div class="enc">
+        <label for="enc-in"><span class="th">ข้อความ</span><span class="en">Text</span></label>
+        <input id="enc-in" value="สวัสดี" maxlength="24" autocomplete="off" spellcheck="false">
+        <dl>
+          <div><dt><span class="th">UTF-8 ที่ถูกอ่านเป็น TIS-620</span><span class="en">UTF-8 read as TIS-620</span></dt><dd id="enc-a"></dd></div>
+          <div><dt><span class="th">TIS-620 ที่ถูกอ่านเป็น UTF-8</span><span class="en">TIS-620 read as UTF-8</span></dt><dd id="enc-b"></dd></div>
+          <div><dt><span class="th">ขนาดข้อมูล</span><span class="en">Size</span></dt><dd id="enc-c"></dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="case plain">
+  <div class="wrap">
+    <h2><span class="th">วิธีตรวจงานก่อนส่ง</span><span class="en">How I check my work</span></h2>
+    <div class="three">
+      <div><h3><span class="th">ทดสอบทั้งโมดูล</span><span class="en">System tests</span></h3><p><span class="th">เขียนชุดทดสอบ 59 ถึง 88 กรณีต่อโมดูล พร้อมรายงาน PDF และคู่มือผู้ใช้</span><span class="en">I write 59 to 88 test cases per module, with a PDF report, and I write the user manuals.</span></p></div>
+      <div><h3><span class="th">ทดสอบโหลด</span><span class="en">Load tests</span></h3><p><span class="th">ทดสอบแล้วระบบรับผู้ใช้พร้อมกัน 200 คนได้โดยไม่มี error และหาเจอว่าคอขวดที่ราว 450 คนมาจากจำนวน thread ของ web server</span><span class="en">One system handled 200 concurrent users with no errors. I traced its limit, at around 450, to the web server's thread count.</span></p></div>
+      <div><h3><span class="th">ความปลอดภัย</span><span class="en">Security</span></h3><p><span class="th">ใช้ parameterized query กัน SQL injection และตรวจสิทธิ์ที่ฝั่ง server ให้ผู้ใช้เปิดได้เฉพาะข้อมูลของตัวเอง</span><span class="en">I use parameterized queries against SQL injection, and server-side checks so people can open only their own records.</span></p></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<section class="games" id="games">
+  <div class="wrap">
+    <h2><span class="th">เกมที่ทำเองนอกเวลางาน</span><span class="en">Games I make on my own time</span></h2>
+    <p class="lead"><span class="th">เกมบนเว็บ พัฒนาร่วมกับ AI</span><span class="en">Browser games, built with AI assistance.</span></p>
+    <div class="game-grid">
+      <article class="big">
+        <img src="img/ghost-night.jpg" width="1100" height="619" alt="Ghost Night title screen">
+        <h3><span class="th">คืนผีออก</span><span class="en">Ghost Night</span></h3>
+        <p><span class="th">แอ็กชัน RPG ผีไทย มีด่านประจำวัน ตารางอันดับ และเซฟบน cloud ใช้ Phaser, Supabase และ Cloudflare Pages</span><span class="en">An action RPG with Thai ghosts, daily dungeons, leaderboards and cloud saves. Phaser, Supabase and Cloudflare Pages.</span></p>
+        <p><a href="https://ghost-night.pages.dev" target="_blank" rel="noopener"><span class="th">เล่นคืนผีออก</span><span class="en">Play Ghost Night</span></a></p>
+      </article>
+      <article>
+        <img src="img/little-himmapan.jpg" width="1100" height="619" loading="lazy" alt="Little Himmapan title screen">
+        <h3><span class="th">หิมพานต์น้อย</span><span class="en">Little Himmapan</span></h3>
+        <p><span class="th">MMORPG 2D แนวพิกเซล มีปาร์ตี้ แชท และแลกของ ใช้ Phaser และ Supabase</span><span class="en">A 2D pixel MMORPG with parties, chat and trading. Phaser and Supabase.</span></p>
+      </article>
+      <article>
+        <img src="img/million-year-island.jpg" width="1100" height="619" loading="lazy" alt="A herd of dinosaurs in Island of a Million Years">
+        <h3><span class="th">เกาะล้านปี</span><span class="en">Island of a Million Years</span></h3>
+        <p><span class="th">ต้นแบบเกมเอาชีวิตรอดเป็นไดโนเสาร์ไทย ภาพทั้งหมดวาดด้วยโค้ด ใช้ Phaser</span><span class="en">A survival prototype where you play Thai dinosaurs. All the art is drawn in code. Phaser.</span></p>
+      </article>
+      <article>
+        <img src="img/breeze-farm.jpg" width="800" height="600" loading="lazy" alt="A 3D floating farm in Breeze Farm">
+        <h3><span class="th">ไร่ลมเย็น</span><span class="en">Breeze Farm</span></h3>
+        <p><span class="th">เกมฟาร์ม 3D เล่นกับเพื่อนในวง LAN ใช้ three.js และ PHP</span><span class="en">A 3D idle farm you play with friends over a local network. three.js and PHP.</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="wrap bg" id="background">
+  <h2><span class="th">ประวัติ</span><span class="en">Background</span></h2>
+  <div class="two">
+    <div>
+      <h3><span class="th">งานและฝึกงาน</span><span class="en">Work and internships</span></h3>
+      <dl class="cv">
+        <div><dt>BizPotential</dt><dd><span class="th">โปรแกรมเมอร์ (Junior), ต.ค. 2568 ถึงปัจจุบัน</span><span class="en">Programmer (Junior), October 2025 to present</span></dd></div>
+        <div><dt>Beauty Buffet Co., Ltd.</dt><dd><span class="th">ฝึกงาน WinForms (.NET C#) ระบบ POS, มี.ค. ถึง พ.ค. 2568</span><span class="en">WinForms intern (.NET C#), POS system, March to May 2025</span></dd></div>
+        <div><dt>IT-Technocom Co., Ltd.</dt><dd><span class="th">ฝึกงาน IoT (Arduino), พ.ค. ถึง ส.ค. 2567</span><span class="en">IoT intern (Arduino), May to August 2024</span></dd></div>
+      </dl>
+      <h3><span class="th">การศึกษา</span><span class="en">Education</span></h3>
+      <dl class="cv">
+        <div><dt><span class="th">มหาวิทยาลัยกรุงเทพ</span><span class="en">Bangkok University</span></dt><dd><span class="th">วิศวกรรมคอมพิวเตอร์และหุ่นยนต์ 2564 ถึง 2567 เกรดเฉลี่ย 3.53 เกียรตินิยมอันดับ 1</span><span class="en">Computer and Robotics Engineering, 2021 to 2024. GPAX 3.53, first-class honors</span></dd></div>
+        <div><dt><span class="th">โปรเจกต์จบ</span><span class="en">Senior project</span></dt><dd><span class="th">เครื่องวัดระดับการได้ยินแบบพกพาด้วยการจำลองคลื่นเสียงสังเคราะห์ (Python)</span><span class="en">Portable hearing level meter using synthetic sound wave simulation (Python)</span></dd></div>
+      </dl>
+    </div>
+    <div>
+      <h3><span class="th">ทักษะ</span><span class="en">Skills</span></h3>
+      <dl class="cv">
+        <div><dt><span class="th">งานหลัก</span><span class="en">Main tools</span></dt><dd>PHP 5.6 / 8.x, SQL Server / T-SQL, JavaScript, jQuery, HTML, CSS, Bootstrap, IIS, Git</dd></div>
+        <div><dt><span class="th">AI และระบบอัตโนมัติ</span><span class="en">AI and automation</span></dt><dd>Claude Code (sub-agents, hooks, MCP), PowerShell</dd></div>
+        <div><dt><span class="th">เคยใช้ในงานหรือโปรเจกต์</span><span class="en">Used in work or projects</span></dt><dd>CodeIgniter, REST API, Python, C# / .NET, C, Dart / Flutter, Phaser, three.js, Supabase, Arduino</dd></div>
+        <div><dt><span class="th">เครือข่าย</span><span class="en">Networking</span></dt><dd>Cisco Networking Basics, Wireshark, Packet Tracer</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2><span class="th"><span class="unit">สนใจร่วมงาน</span> <span class="unit">ส่งอีเมลมาได้เลย</span></span><span class="en">Want to work together? Send me an email.</span></h2>
+    <p><a class="mail" href="mailto:nonthawat.nn62@gmail.com">nonthawat.nn62@gmail.com</a></p>
+    <p class="note"><span class="th">อยู่กรุงเทพฯ หน้านี้ไม่มีโค้ด หน้าจอ หรือข้อมูลของลูกค้า</span><span class="en">Based in Bangkok, Thailand. This site contains no client code, screens or data.</span></p>
+  </div>
+</footer>
+<script src="js/app.js"></script>
+</body>
+</html>
